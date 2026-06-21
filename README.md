@@ -2,50 +2,29 @@
 
 Landing page for **Cubicle**, a fictional startup — *your space to focus*.
 
-A single, minimalist, static landing page. Calm premium editorial styling:
-warm off-white palette, Instrument Serif headline + Inter body, one muted clay
-accent, hairline dividers, subtle grain and gradient glow, a CSS-built hero
-visual (no images), one button hover, and a gentle scroll fade-in.
+This branch is a direct, no-gstack alternative landing page for comparison: a single minimalist static page, built as one self-contained `index.html` file with plain HTML, CSS, and a tiny progressive-enhancement script. There is no framework and no build step.
 
-Built as one self-contained file — no framework, no build step.
+Design direction: Fraunces + Manrope, warm sand/ochre palette, centered editorial hero, CSS-only breathing focus dial, hairline feature dividers, subtle grain and glow, restrained hover, and gentle scroll reveal.
 
 ## Preview
 
-It's a static file. Any of these work:
-
 ```bash
-# Just open it
-open index.html
-
-# Or serve it (recommended — keeps relative paths / fonts clean)
 python3 -m http.server 8000
-# then visit http://localhost:8000
+# then visit the local server in a browser
 ```
+
+You can also open `index.html` directly.
 
 ## Verification checklist
 
-- **Loads with no build step** — open `index.html` directly or serve the folder.
-- **Works with JavaScript disabled** (critical, progressive enhancement):
-  disable JS in your browser (DevTools → Command Palette → "Disable
-  JavaScript", or Safari → Develop → Disable JavaScript) and reload. **All
-  content stays visible and usable** — header, hero, three features, closing
-  CTA, footer. The scroll-reveal only ever *hides-then-animates* under the
-  `html.js` class, which is added by JS; with JS off it is never applied.
-- **Reduced motion** — enable "Reduce motion" in your OS accessibility
-  settings. Animations and transitions are disabled; content shows instantly.
-- **Mobile-first** — resize to ~375px wide (or use device emulation). Layout is
-  designed phone-first and enhances to two-column hero / three-column features
-  at ≥760px.
-- **Hover** — hover the "Request early access" button: it lifts slightly and
-  deepens in color.
-- **Scroll reveal** — with JS on, the feature points and closing CTA fade up
-  gently as they enter the viewport.
-- **Accessibility** — semantic landmarks (`header`/`main`/`section`/`footer`),
-  a single `h1`, keyboard focus rings (`:focus-visible`), and AA-contrast text
-  (button ~5.9:1, body and muted text both clear AA on the off-white
-  background).
+- **Loads with no build step**: open `index.html` directly or serve the folder.
+- **Works with JavaScript disabled**: all content remains visible and usable because reveal styles apply only after JS adds `html.js`.
+- **Reduced motion**: the reduced-motion media query disables animation and transitions.
+- **Mobile-first**: layout starts as a single-column phone view and enhances to a three-column feature grid at >=720px.
+- **Hover**: the CTA button lifts slightly and deepens in color.
+- **Accessibility**: semantic landmarks, one `h1`, keyboard focus rings, and AA-contrast text.
 
-### Optional: HTML validation
+### Optional HTML validation
 
 ```bash
 npx --yes html-validate index.html
