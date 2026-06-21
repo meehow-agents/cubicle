@@ -9,6 +9,17 @@ visual (no images), one button hover, and a gentle scroll fade-in.
 
 Built as one self-contained file — no framework, no build step.
 
+## Two designs to compare
+
+- **`index.html`** — the original: Instrument Serif + Inter, a clay accent, a
+  two-column hero with a CSS "focus card" (document hairlines).
+- **`alt.html`** — a substantially independent alternative for comparison:
+  Fraunces + Manrope, a warm ochre/sand palette, a centered editorial hero, a
+  CSS "breathing focus dial" visual, and a three-column feature grid divided by
+  vertical hairlines. Same content and progressive-enhancement contract.
+
+Open both side by side to compare directions.
+
 ## Preview
 
 It's a static file. Any of these work:
