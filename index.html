@@ -2,7 +2,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cubicle previews</title>
-<meta http-equiv="refresh" content="0; url=direct-no-gstack/">
-<link rel="canonical" href="direct-no-gstack/">
-<style>body{font:16px/1.5 system-ui,sans-serif;margin:3rem;background:#f4efe7;color:#28241f}a{color:#695a89}</style>
-<p>Opening <a href="direct-no-gstack/">Cubicle direct no-gstack preview</a>…</p>
+<style>
+  :root { color-scheme: light; --paper:#f4efe7; --ink:#28241f; --muted:#746d63; --line:#d8cfc1; --accent:#695a89; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--paper); color:var(--ink); font:16px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  main { width:min(720px, calc(100vw - 40px)); padding:48px 0; }
+  .wordmark { letter-spacing:.18em; text-transform:uppercase; font-size:12px; color:var(--muted); }
+  h1 { font-family: Georgia, serif; font-size:clamp(42px, 8vw, 76px); line-height:.95; margin:18px 0 18px; letter-spacing:-.05em; }
+  p { color:var(--muted); max-width:56ch; }
+  .links { display:grid; gap:12px; margin-top:32px; }
+  a { display:flex; justify-content:space-between; gap:16px; padding:18px 20px; border:1px solid var(--line); border-radius:20px; color:inherit; text-decoration:none; background:rgba(255,255,255,.22); }
+  a:hover { border-color:var(--accent); }
+  span { color:var(--muted); }
+</style>
+<main>
+  <div class="wordmark">Cubicle previews</div>
+  <h1>Compare the two builds.</h1>
+  <p>Same brief, two routes. The first is the merged gstack-style build; the second is the direct no-gstack comparison branch. Both are served from GitHub Pages so phone preview is boring, which is exactly what we want from infrastructure.</p>
+  <div class="links">
+    <a href="gstack/"><strong>Gstack build</strong><span>merged PR #3</span></a>
+    <a href="direct-no-gstack/"><strong>Direct no-gstack build</strong><span>open PR #4</span></a>
+  </div>
+</main>
