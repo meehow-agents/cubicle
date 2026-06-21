@@ -4,46 +4,46 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cubicle — your space to focus</title>
-  <meta name="description" content="Cubicle is a calm personal space for deep, distraction-free work. No noise, no clutter — just room to think.">
-  <meta name="theme-color" content="#faf8f4">
+  <meta name="description" content="Cubicle is a calm personal app for deep, distraction-free focus. Step in, settle, and stay with the work that matters.">
+  <meta name="theme-color" content="#f7f2e9">
 
   <!-- Open Graph — friendly previews when the link is shared -->
   <meta property="og:title" content="Cubicle — your space to focus">
-  <meta property="og:description" content="A calm personal space for deep, distraction-free work.">
+  <meta property="og:description" content="A calm personal app for deep, distraction-free focus.">
   <meta property="og:type" content="website">
 
-  <!-- Progressive enhancement: add `js` to <html> before first paint so the
-       scroll-reveal styles only ever apply when JavaScript is present.
-       With JS off, this never runs and all content stays visible. -->
+  <!-- Progressive enhancement: flag JS before first paint so reveal styles
+       only ever apply when JavaScript is present. With JS off this never runs
+       and all content stays visible. -->
   <script>document.documentElement.classList.add('js');</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg:        #faf8f4;   /* warm off-white */
-      --bg-panel:  #f3eee4;   /* slightly deeper warm — closing CTA, hero card */
-      --ink:       #211f1b;   /* warm near-black */
-      --muted:     #6b6258;   /* secondary text (AA on --bg) */
-      --line:      #e6ded1;   /* hairline dividers */
-      --accent:    #b15a3f;   /* muted clay — decorative */
-      --accent-deep: #9e4d34; /* deeper clay — button bg, AA white text */
-      --accent-soft: rgba(177, 90, 63, 0.10); /* glow tint */
+      --bg:         #f7f2e9;   /* warm sand */
+      --bg-soft:    #f1e9da;   /* deeper sand — panels */
+      --card:       #fffdf8;   /* near-white card surface */
+      --ink:        #26221c;   /* warm near-black */
+      --muted:      #6f6557;   /* secondary text (AA on --bg) */
+      --line:       #e3d8c4;   /* hairline dividers */
+      --accent:     #b07d2a;   /* warm ochre — decorative */
+      --accent-deep:#7d561f;   /* deep ochre — button bg, AA white text */
+      --accent-soft: rgba(176, 125, 42, 0.12); /* glow tint */
 
-      --serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype",
-               Palatino, Georgia, "Times New Roman", serif;
-      --sans:  "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica,
-               Arial, sans-serif;
+      --serif: "Fraunces", "Iowan Old Style", Palatino, Georgia,
+               "Times New Roman", serif;
+      --sans:  "Manrope", system-ui, -apple-system, "Segoe UI", Roboto,
+               Helvetica, Arial, sans-serif;
 
-      --radius: 18px;
-      --maxw: 1080px;
+      --radius: 20px;
+      --maxw: 1020px;
       --pad: clamp(1.25rem, 5vw, 2.5rem);
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -52,23 +52,23 @@
       color: var(--ink);
       font-family: var(--sans);
       font-size: 16px;
-      line-height: 1.6;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       position: relative;
       overflow-x: hidden;
-      overflow-wrap: break-word; /* never let a long word force horizontal scroll */
+      overflow-wrap: break-word;
     }
 
-    /* Fine film grain over the whole page — texture without decorative junk */
+    /* Fine film grain over the page — texture, not decoration */
     body::after {
       content: "";
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.035;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     .wrap {
@@ -80,15 +80,15 @@
       padding-left: var(--pad);
       padding-right: var(--pad);
     }
+    .wrap--narrow { max-width: 720px; }
 
     a { color: inherit; }
 
-    /* Visible focus ring for keyboard users */
     a:focus-visible,
     .btn:focus-visible {
       outline: 2px solid var(--accent-deep);
       outline-offset: 3px;
-      border-radius: 6px;
+      border-radius: 8px;
     }
 
     /* ---------- Header ---------- */
@@ -101,84 +101,94 @@
       padding-top: clamp(1.25rem, 4vw, 1.9rem);
       padding-bottom: clamp(1.25rem, 4vw, 1.9rem);
     }
-
     .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
       font-family: var(--serif);
-      font-size: 1.6rem;
-      letter-spacing: 0.01em;
+      font-size: 1.55rem;
+      font-weight: 500;
+      letter-spacing: 0.005em;
       line-height: 1;
       text-decoration: none;
       color: var(--ink);
     }
-    .wordmark .dot { color: var(--accent); }
-
+    /* small CSS mark beside the wordmark — a quiet "doorway" square */
+    .wordmark .mark {
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      background: var(--accent-deep);
+      position: relative;
+      flex: none;
+    }
+    .wordmark .mark::after {
+      content: "";
+      position: absolute;
+      inset: 5px 5px 0 5px;
+      border-radius: 3px 3px 0 0;
+      background: var(--bg);
+      opacity: 0.85;
+    }
     .nav-link {
       font-size: 0.92rem;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--muted);
       text-decoration: none;
       transition: color 0.25s ease;
     }
     .nav-link:hover { color: var(--ink); }
 
-    /* ---------- Hero ---------- */
+    /* ---------- Hero (centered editorial) ---------- */
     .hero {
       position: relative;
-      padding-top: clamp(2.5rem, 9vw, 5.5rem);
-      padding-bottom: clamp(3rem, 10vw, 6rem);
+      text-align: center;
+      padding-top: clamp(2.5rem, 8vw, 4.5rem);
+      padding-bottom: clamp(2.5rem, 8vw, 4rem);
       overflow: hidden;
     }
-
-    /* Soft radial glow lifting the hero — sits behind everything */
     .hero::before {
       content: "";
       position: absolute;
-      top: -12%;
+      top: -18%;
       left: 50%;
-      width: min(120%, 900px);
-      height: 700px;
+      width: min(130%, 820px);
+      height: 720px;
       transform: translateX(-50%);
-      background: radial-gradient(50% 50% at 50% 40%,
-                  var(--accent-soft) 0%, rgba(177, 90, 63, 0) 70%);
+      background: radial-gradient(50% 50% at 50% 38%,
+                  var(--accent-soft) 0%, rgba(176, 125, 42, 0) 70%);
       z-index: 0;
       pointer-events: none;
     }
-
-    .hero-grid {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: clamp(2.5rem, 7vw, 4rem);
-      align-items: center;
-    }
+    .hero > .wrap { position: relative; z-index: 1; }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 0.55rem;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--muted);
-      margin: 0 0 1.4rem;
+      margin: 0 0 1.6rem;
     }
-    .eyebrow::before {
+    .eyebrow::before,
+    .eyebrow::after {
       content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
+      width: 18px;
+      height: 1px;
+      background: var(--line);
     }
 
     .hero h1 {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(3rem, 11vw, 5.4rem);
-      line-height: 1.02;
-      letter-spacing: 0.005em;
-      margin: 0 0 1.4rem;
+      font-size: clamp(2.9rem, 11vw, 5rem);
+      line-height: 1.04;
+      letter-spacing: -0.005em;
+      margin: 0 auto 1.5rem;
+      max-width: 14ch;
     }
     .hero h1 em {
       font-style: italic;
@@ -186,19 +196,18 @@
     }
 
     .pitch {
-      font-size: clamp(1.05rem, 3.6vw, 1.3rem);
-      line-height: 1.55;
+      font-size: clamp(1.05rem, 3.6vw, 1.28rem);
+      line-height: 1.6;
       color: var(--muted);
-      max-width: min(32ch, 100%);
-      margin: 0 0 2.2rem;
+      max-width: 40ch;
+      margin: 0 auto 2.2rem;
     }
 
-    /* Mobile-first: stack the CTA and its reassurance so neither can overflow
-       a narrow viewport. Becomes a single row at >=480px (see media query). */
+    /* Mobile-first: stack CTA + reassurance; one row at >=480px. */
     .cta-row {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
       gap: 0.9rem;
     }
 
@@ -206,136 +215,129 @@
       display: inline-block;
       font-family: var(--sans);
       font-size: 1rem;
-      font-weight: 500;
-      color: #fdfbf7;
+      font-weight: 600;
+      color: #fffaf0;
       background: var(--accent-deep);
-      padding: 0.85rem 1.6rem;
+      padding: 0.85rem 1.7rem;
       border-radius: 999px;
       text-decoration: none;
       border: none;
       cursor: pointer;
-      box-shadow: 0 1px 2px rgba(33, 31, 27, 0.12);
+      box-shadow: 0 1px 2px rgba(38, 34, 28, 0.14);
       transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
     }
-    /* The one tasteful hover */
     .btn:hover {
       transform: translateY(-2px);
-      background: #8c4128;
-      box-shadow: 0 10px 24px rgba(158, 77, 52, 0.28);
+      background: #654417;
+      box-shadow: 0 12px 26px rgba(125, 86, 31, 0.30);
     }
+    .reassure { font-size: 0.9rem; color: var(--muted); }
 
-    .reassure {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    /* ---------- Hero visual (pure CSS — a calm "focus panel") ---------- */
+    /* ---------- Hero visual: a calm "breathing" focus ring (pure CSS) ---------- */
     .hero-visual {
       position: relative;
-      width: 100%;
-      aspect-ratio: 5 / 4;
-      max-width: 460px;
-      margin-inline: auto;
+      width: clamp(220px, 64vw, 320px);
+      aspect-ratio: 1;
+      margin: clamp(2.8rem, 8vw, 4rem) auto 0;
     }
-    .focus-card {
+    .ring {
       position: absolute;
-      inset: 8%;
-      background: linear-gradient(160deg, #ffffff 0%, var(--bg-panel) 100%);
+      inset: 0;
+      border-radius: 50%;
       border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: 0 24px 60px -28px rgba(33, 31, 27, 0.35);
-      padding: clamp(1.4rem, 4vw, 2rem);
+    }
+    .ring.r2 { inset: 13%; border-color: #ddcfb6; }
+    .ring.r3 {
+      inset: 26%;
+      border: 0;
+      background: linear-gradient(160deg, var(--card) 0%, var(--bg-soft) 100%);
+      box-shadow: 0 24px 60px -30px rgba(38, 34, 28, 0.40);
       display: flex;
       flex-direction: column;
-      gap: 0.95rem;
-      overflow: hidden;
-    }
-    /* a small "session" dot + label, like a calm app header */
-    .focus-card .session {
-      display: flex;
       align-items: center;
-      gap: 0.6rem;
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
+      justify-content: center;
+      gap: 0.35rem;
     }
-    .focus-card .session::before {
-      content: "";
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 4px var(--accent-soft);
+    /* the soft pulse — a gently breathing accent halo */
+    .ring.pulse {
+      inset: 26%;
+      border: 0;
+      box-shadow: 0 0 0 0 var(--accent-soft);
+      animation: breathe 6s ease-in-out infinite;
     }
-    /* abstract "text" hairlines suggesting a quiet writing space */
-    .focus-card .line {
-      height: 8px;
-      border-radius: 999px;
-      background: var(--line);
+    @keyframes breathe {
+      0%, 100% { box-shadow: 0 0 0 4px var(--accent-soft); }
+      50%      { box-shadow: 0 0 0 26px rgba(176, 125, 42, 0); }
     }
-    .focus-card .line.s1 { width: 86%; }
-    .focus-card .line.s2 { width: 72%; }
-    .focus-card .line.s3 { width: 90%; }
-    .focus-card .line.s4 { width: 58%; }
-    .focus-card .line.accent { background: var(--accent); opacity: 0.55; width: 40%; }
-    .focus-card .spacer { flex: 1; }
-    .focus-card .quiet {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 1.15rem;
-      color: var(--ink);
-      opacity: 0.7;
-    }
-    /* a soft floating glow accent behind the card */
-    .hero-visual::before {
+    /* the small "tick" that marks the top of the dial */
+    .ring.r1::before {
       content: "";
       position: absolute;
-      right: -6%;
-      bottom: -4%;
-      width: 55%;
-      height: 55%;
-      background: radial-gradient(circle, var(--accent-soft) 0%, rgba(177,90,63,0) 70%);
-      z-index: -1;
+      top: -4px;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      transform: translateX(-50%);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    .dial-time {
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 7vw, 2.1rem);
+      line-height: 1;
+      color: var(--ink);
+    }
+    .dial-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
 
     /* ---------- Features ---------- */
     .features {
       padding-top: clamp(2.5rem, 8vw, 4.5rem);
-      padding-bottom: clamp(2.5rem, 8vw, 4.5rem);
+      padding-bottom: clamp(1.5rem, 6vw, 3rem);
     }
     .section-label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--muted);
-      margin: 0 0 1.5rem;
+      margin: 0 0 2.4rem;
     }
-
-    .feature {
+    .feature-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 0.5rem 2rem;
-      padding: clamp(1.6rem, 5vw, 2.2rem) 0;
+      gap: 0;
+    }
+    .feature {
+      padding: clamp(1.6rem, 5vw, 2.1rem) 0;
       border-top: 1px solid var(--line); /* hairline divider */
     }
     .feature .num {
+      display: inline-block;
       font-family: var(--serif);
-      font-size: 1rem;
-      color: var(--accent);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--accent-deep);
+      margin-bottom: 0.5rem;
     }
     .feature h3 {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(1.5rem, 5vw, 1.9rem);
-      line-height: 1.15;
-      margin: 0.2rem 0 0.5rem;
+      font-size: clamp(1.5rem, 5vw, 1.85rem);
+      line-height: 1.18;
+      margin: 0 0 0.5rem;
     }
     .feature p {
       margin: 0;
       color: var(--muted);
-      max-width: min(46ch, 100%);
+      max-width: 44ch;
     }
 
     /* ---------- Closing CTA ---------- */
@@ -345,7 +347,7 @@
     }
     .closing {
       position: relative;
-      background: var(--bg-panel);
+      background: var(--bg-soft);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       text-align: center;
@@ -357,26 +359,27 @@
       position: absolute;
       top: -30%;
       left: 50%;
-      width: 70%;
-      height: 140%;
+      width: 75%;
+      height: 150%;
       transform: translateX(-50%);
-      background: radial-gradient(circle, var(--accent-soft) 0%, rgba(177,90,63,0) 65%);
+      background: radial-gradient(circle, var(--accent-soft) 0%, rgba(176,125,42,0) 65%);
       pointer-events: none;
     }
     .closing h2 {
       position: relative;
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(2.2rem, 8vw, 3.4rem);
-      line-height: 1.05;
+      font-size: clamp(2.1rem, 8vw, 3.2rem);
+      line-height: 1.07;
       margin: 0 0 1rem;
     }
+    .closing h2 em { font-style: italic; color: var(--accent); }
     .closing p {
       position: relative;
       color: var(--muted);
-      max-width: min(40ch, 100%);
+      max-width: 38ch;
       margin: 0 auto 2rem;
-      font-size: clamp(1rem, 3.4vw, 1.15rem);
+      font-size: clamp(1rem, 3.4vw, 1.12rem);
     }
     .closing .btn { position: relative; }
 
@@ -393,45 +396,46 @@
       color: var(--muted);
       font-size: 0.9rem;
     }
-    .site-footer .wordmark { font-size: 1.25rem; }
+    .site-footer .wordmark { font-size: 1.2rem; }
 
-    /* ---------- Larger phones up: CTA + reassurance share one row ---------- */
+    /* ---------- Larger phones up: CTA + reassurance share a row ---------- */
     @media (min-width: 480px) {
       .cta-row {
         flex-direction: row;
         flex-wrap: wrap;
+        justify-content: center;
         align-items: center;
         gap: 1rem 1.4rem;
       }
     }
 
-    /* ---------- Larger screens ---------- */
-    @media (min-width: 760px) {
-      .hero-grid {
-        grid-template-columns: 1.05fr 0.95fr;
+    /* ---------- Tablet up: features become three columns ---------- */
+    @media (min-width: 720px) {
+      .feature-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0;
       }
       .feature {
-        grid-template-columns: 4rem 1fr 1.1fr;
-        align-items: baseline;
+        border-top: 1px solid var(--line);
+        padding: clamp(1.8rem, 4vw, 2.4rem) clamp(1.4rem, 3vw, 2rem);
       }
-      .feature h3 { margin-top: 0; }
+      /* vertical hairlines between the three columns */
+      .feature + .feature { border-left: 1px solid var(--line); }
+      .feature:first-child { padding-left: 0; }
+      .feature:last-child  { padding-right: 0; }
     }
 
     /* ---------- Progressive enhancement: scroll reveal ----------
-       Content is visible by DEFAULT (no rules here hide it). Only when
-       JavaScript has added `.js` to <html> do we hide-then-animate.
-       So with JS disabled, everything is simply visible and usable. */
+       Content is visible by DEFAULT. Only when JS adds `.js` to <html> do we
+       hide-then-animate, so JS-off users see everything immediately. */
     .js .reveal {
       opacity: 0;
       transform: translateY(18px);
       transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
       will-change: opacity, transform;
     }
-    .js .reveal.is-visible {
-      opacity: 1;
-      transform: none;
-    }
-    /* Gentle one-time rise for the hero block on load (JS only) */
+    .js .reveal.is-visible { opacity: 1; transform: none; }
+
     .js .hero-rise {
       animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
     }
@@ -440,7 +444,7 @@
       to   { opacity: 1; transform: none; }
     }
 
-    /* Respect reduced-motion: show everything instantly, no transitions */
+    /* Respect reduced-motion: show everything instantly, no breathing/pulse */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .js .reveal,
@@ -450,6 +454,7 @@
         animation: none;
         transition: none;
       }
+      .ring.pulse { animation: none; box-shadow: 0 0 0 4px var(--accent-soft); }
       .btn { transition: none; }
     }
   </style>
@@ -457,7 +462,9 @@
 <body>
   <div class="wrap">
     <header class="site-header">
-      <a class="wordmark" href="#top" aria-label="Cubicle home">Cub<span class="dot">i</span>cle</a>
+      <a class="wordmark" href="#top" aria-label="Cubicle home">
+        <span class="mark" aria-hidden="true"></span>Cubicle
+      </a>
       <a class="nav-link" href="#early-access">Early access</a>
     </header>
   </div>
@@ -466,32 +473,27 @@
     <!-- Hero -->
     <section class="hero">
       <div class="wrap">
-        <div class="hero-grid">
-          <div class="hero-rise">
-            <p class="eyebrow">Deep work, made calm</p>
-            <h1>Your space<br>to <em>focus</em>.</h1>
-            <p class="pitch">
-              Cubicle is a calm personal space for deep, distraction-free work.
-              No noise, no clutter — just room to think.
-            </p>
-            <div class="cta-row">
-              <a class="btn" href="#early-access">Request early access</a>
-              <span class="reassure">Free while in early access.</span>
-            </div>
+        <div class="hero-rise">
+          <p class="eyebrow">A calm app for deep work</p>
+          <h1>Your space to <em>focus</em>.</h1>
+          <p class="pitch">
+            Cubicle is a calm personal app for deep, distraction-free focus.
+            Step in, settle, and stay with the work that matters.
+          </p>
+          <div class="cta-row">
+            <a class="btn" href="#early-access">Request early access</a>
+            <span class="reassure">Free while in early access.</span>
           </div>
+        </div>
 
-          <!-- Hero visual: built entirely in CSS, no images -->
-          <div class="hero-visual hero-rise" aria-hidden="true">
-            <div class="focus-card">
-              <div class="session">Focus session</div>
-              <div class="line s1"></div>
-              <div class="line s2"></div>
-              <div class="line accent"></div>
-              <div class="line s3"></div>
-              <div class="line s4"></div>
-              <div class="spacer"></div>
-              <div class="quiet">A quiet place to think.</div>
-            </div>
+        <!-- Hero visual: a quietly breathing focus dial, built only in CSS -->
+        <div class="hero-visual hero-rise" aria-hidden="true">
+          <div class="ring r1"></div>
+          <div class="ring r2"></div>
+          <div class="ring pulse"></div>
+          <div class="ring r3">
+            <span class="dial-time">25:00</span>
+            <span class="dial-label">In focus</span>
           </div>
         </div>
       </div>
@@ -501,35 +503,36 @@
     <section class="features">
       <div class="wrap">
         <p class="section-label reveal">Why Cubicle</p>
+        <div class="feature-grid">
+          <article class="feature reveal">
+            <span class="num">i.</span>
+            <h3>Quiet by design</h3>
+            <p>Nothing blinks, buzzes, or competes for your attention.
+               A still interface that lets the work come forward.</p>
+          </article>
 
-        <article class="feature reveal">
-          <span class="num">01</span>
-          <h3>Distraction-free by design</h3>
-          <p>A deliberately quiet interface. Nothing blinks, nudges, or competes
-             for your attention — so the work can.</p>
-        </article>
+          <article class="feature reveal">
+            <span class="num">ii.</span>
+            <h3>A room of your own</h3>
+            <p>Step into a space that's only yours. Cubicle learns how you
+               like to work, then fades into the background.</p>
+          </article>
 
-        <article class="feature reveal">
-          <span class="num">02</span>
-          <h3>A space that's yours</h3>
-          <p>Settle in. Cubicle remembers how you like to work and then gets
-             out of the way, every single time.</p>
-        </article>
-
-        <article class="feature reveal">
-          <span class="num">03</span>
-          <h3>Built for deep work</h3>
-          <p>Long, unbroken stretches of focus. Start a session, let the world
-             fade, and stay with the thing that matters.</p>
-        </article>
+          <article class="feature reveal">
+            <span class="num">iii.</span>
+            <h3>Made for depth</h3>
+            <p>Begin a focus session and let the world go soft. Long, unbroken
+               stretches of attention — the way deep work is meant to feel.</p>
+          </article>
+        </div>
       </div>
     </section>
 
     <!-- Closing CTA -->
     <section class="closing-outer" id="early-access">
-      <div class="wrap">
+      <div class="wrap wrap--narrow">
         <div class="closing reveal">
-          <h2>Find your focus.</h2>
+          <h2>Step into your <em>focus</em>.</h2>
           <p>Join the early access list and be among the first to make Cubicle
              your space to focus.</p>
           <a class="btn" href="#early-access">Request early access</a>
@@ -540,13 +543,15 @@
 
   <div class="wrap">
     <footer class="site-footer">
-      <a class="wordmark" href="#top" aria-label="Cubicle home">Cub<span class="dot">i</span>cle</a>
+      <a class="wordmark" href="#top" aria-label="Cubicle home">
+        <span class="mark" aria-hidden="true"></span>Cubicle
+      </a>
       <span>Your space to focus.</span>
     </footer>
   </div>
 
-  <!-- Scroll-reveal enhancement. Runs only when JS is on. Falls back to fully
-       visible when IntersectionObserver is missing. Reduced-motion users get
+  <!-- Scroll-reveal enhancement. Runs only with JS on. Falls back to fully
+       visible when IntersectionObserver is missing; reduced-motion users get
        instant visibility via the CSS media query above. -->
   <script>
     (function () {
